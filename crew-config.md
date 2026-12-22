@@ -29,7 +29,9 @@ Leave a line as `TBD` if you don't know yet. Agents ask you before acting on a `
 | (optional) TBD | Microsoft 365 | Inbox and Junk |
 | (optional) LinkedIn messages | Claude in Chrome | Focused, Other, Message requests |
 
-- Reply from: TBD (one address for all replies)
+- Replies are drafted in the mailbox that received the email, as a reply on the original
+  message, so they go out from the address the recruiter wrote to.
+- New messages the crew starts (not replies) come from: TBD
 - Phone number recruiters may use: TBD (or "don't offer a phone number")
 
 ## Go-live stage
@@ -54,7 +56,9 @@ Turn off a lane you don't want by writing `off`. You need at least one.
 - Work type accepted: TBD (C2C, W2, 1099)
 - Location: TBD (e.g. remote US, or hybrid within 30 miles of home)
 - Rate floor (never apply below): TBD per hour
-- Rate to quote when they ask and posted none: TBD per hour
+- Rate range to quote when they ask and posted none: TBD (e.g. $70 to $90/hr). The floor
+  is never in the first quote.
+- One number for forms that take a single rate: TBD (usually the low end of the range)
 - No rate posted: ask me first, or apply and quote the rate above: ask me first
 - Skip jobs that need: TBD (e.g. clearance, SAP admin, hands-on coding, onsite)
 
@@ -85,6 +89,10 @@ Turn off a lane you don't want by writing `off`. You need at least one.
 SSN or any part of it, date of birth, bank details, ID numbers, passwords, verification codes.
 Clients or employers you must not name (write how to describe them instead):
 - TBD (e.g. "Acme Bank" -> "a regional bank")
+
+Never on any resume or attachment (details that would identify a confidential client or
+employer, such as department names, its size, state, regulators or vendors):
+- TBD
 
 ## Rules you added later
 

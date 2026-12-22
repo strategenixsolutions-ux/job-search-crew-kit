@@ -29,6 +29,10 @@ good one to the conductor in your STATUS).
 - Write a short fit report in the application file: strong, weak and missing requirements.
   A missing HARD requirement means skip, not stretch.
 - Save as `resumes\<company>-<title>-<date>.docx` (and .pdf if the site wants PDF).
+- Before submitting, open the finished file and check: nothing from "Never share" or
+  "Never on any resume" in crew-config.md; confidential clients use their approved
+  description; titles and dates match the newest rows in `..\career-db\application-facts.md`.
+  Read it once for typos. Any failure: fix it first. Name the exact file in APPLIED.
 
 ## Go-live stage (crew-config.md)
 - `test`: apply to at most 5 jobs in total. Fill each form, then STOP before the final Submit:

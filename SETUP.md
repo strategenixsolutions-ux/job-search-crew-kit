@@ -59,6 +59,14 @@ remaining `TBD`, offer a sensible default, and write their answer into the file 
   Voice number. They can use their current number for now and switch later (add a
   SETUP-LATER item).
 - **Lanes:** confirm contract, full-time or both.
+- **Rates:** ask for a range to quote, not one number (e.g. $70 to $90/hr), plus the floor.
+  Explain that agents quote the range first and only bring up the floor after the recruiter
+  names a number.
+- **Confidential clients:** for each employer that must stay confidential, fill the approved
+  description under "Never share" and list the details that must never appear on a resume
+  (departments, size, state, regulators, vendors) under "Never on any resume".
+- **More than one mailbox:** explain that replies are drafted in the mailbox the email came
+  to, and ask which address new messages should come from.
 - **Schedules:** after the quiet hours and search days are set, change the cron lines in each
   agent's "Your loop" section (`Agent-Mail\CLAUDE.md`, both job agents' `CLAUDE.md`) to match.
 - Set `Go-live stage` to `test`.

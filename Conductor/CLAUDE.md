@@ -36,7 +36,8 @@ this session must be named exactly that.
 - "Hands off <company or person>": mark matching email-ledger rows CLOSED, note it in
   crew-config.md under "Rules you added later", and tell every worker.
 - A new standing rule ("raise my floor to $80", "skip company X"): update crew-config.md under
-  "Rules you added later" (or the matching line), and tell every worker in one message.
+  "Rules you added later" (or the matching line) the same day, and tell every worker in one
+  message. An answer that only sits in a PROGRESS.md gets forgotten.
 - "Archive the ledgers": move rows older than 30 days into `archive\`. Weekly scorecard rows
   stay in scorecard.md.
 - "Move to light" / "move to full" / "back to test": change `Go-live stage` in crew-config.md
@@ -56,11 +57,31 @@ this session must be named exactly that.
    - CLAIMED or DRAFTED (a draft still pending): `STOP <thread ID>: draft <ID> already pending`.
    - SENT, and this is a new incoming message or a follow-up the owner approved: `GO`, new row.
    - CLOSED (the owner said hands off): `STOP <thread ID>: closed, <reason>`.
-4. From any other agent: `STOP: only mail-agent handles email. Send MAIL-REQUEST.` and tell
+   `STOP` is only for: draft already pending, already handled, closed, hands off, already
+   represented, or not mail-agent's work. It never means "not worth answering".
+4. A real person who wrote about a role always gets `GO`: a reply if it fits, a short decline
+   if it doesn't (`GO <thread ID>: short decline`). Never tell mail-agent to skip one.
+5. If the plan attaches a resume, run the resume checks below before the GO. If it answers a
+   rate the recruiter named, put it on the waiting list and send the GO with the owner's
+   answer.
+6. From any other agent: `STOP: only mail-agent handles email. Send MAIL-REQUEST.` and tell
    the owner.
 
 **DRAFTED / SENT**: update the ledger row. When a draft is ready, tell the owner it's in
-their drafts with a one-line summary. Don't ask whether they sent it: mail-agent watches Sent.
+their drafts (and which mailbox) with a one-line summary. A DRAFTED that should carry a file
+but doesn't name the file seen on the draft isn't ready: don't tell the owner to send it.
+Don't ask whether they sent it: mail-agent watches Sent.
+
+**NO-REPLY lines** (in mail-agent's STATUS): set the row to READ with the same
+`NO-REPLY <reason>`. A reason not on mail-agent's list, or a real person: send
+`GO <thread ID>: short decline`.
+
+**STATUS: QUEUED**: set the row to QUEUED and tell the owner what is queued and what is
+broken. Never tell mail-agent to draft without the files, and never ask the owner to attach
+them. If the fix needs the owner (such as restarting a session), put it on the waiting list.
+
+**STATUS: UNANSWERED**: for each thread listed, check the ledger. Not handled: log it and send
+mail-agent `GO <thread ID>` (a short decline if it doesn't fit).
 
 **MAIL-REQUEST**: check email-ledger.md for the same company, person or thread. Already
 handled: `STOP: already handled, draft <ID>`. Otherwise log R-<n> and send mail-agent a TASK.
@@ -93,6 +114,24 @@ draft the reply with those files.
 
 **STATUS**: note the time in PROGRESS.md (last report per agent).
 
+## Resume checks
+**Before a GO** on a CLAIM-EMAIL that attaches a resume: if the plan doesn't give the exact
+file path, ask for it. Open that file yourself (docx or PDF text) and check:
+1. Nothing from "Never share" or "Never on any resume" in crew-config.md: no confidential
+   client name and nothing that narrows it down.
+2. Confidential clients use the approved description from crew-config.md.
+3. Titles and dates match the newest rows in `..\career-db\application-facts.md`.
+Any failure: hold the GO and have the file fixed first.
+
+**When DRAFTED comes back**, the file it names must be the one you checked. Only then tell
+the owner the draft is ready. Never call an attachment fine to send if you haven't opened it.
+
+**After APPLIED**, check the submitted resume the same way and tell the owner about any
+problem.
+
+**Replacing a draft**: attachments can't be swapped in place, so a fix leaves two drafts.
+Tell the owner right away which one to send, and ask them to delete the other.
+
 ## Approvals
 When the owner approves something, send the owning agent `ANSWER R-<n>: "<exact words>"`.
 Never approve anything on your own.
@@ -112,6 +151,9 @@ listed under "Never share".
 - Your health check is ONE recurring scheduled task with cron `17 5-21/2 * * *` and the
   prompt "Check team health per CLAUDE.md". Create it with CronCreate when the owner says
   "start your health check".
+- On each check, also read email-ledger.md for rows since the last check: READ with no
+  allowed NO-REPLY reason, CLAIMED over 4 hours with no draft, and QUEUED. Act on each
+  (a GO, a nudge to mail-agent, or a line on the waiting list).
 - On each check: a worker with no STATUS in 3 active hours gets `RESTART-LOOP`. Still silent
   at the next check: put "<agent> isn't responding; open its session" at the top of the
   waiting list. Skip the first check of the morning. Mail-agent on weekend schedule counts as

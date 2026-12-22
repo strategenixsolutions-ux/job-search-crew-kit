@@ -22,6 +22,11 @@ file, and only when the owner asks.
 - **Every application is claimed first.** Job agents send CLAIM-JOB and wait for GO, so the
   same job is never applied to twice.
 - **Nothing is sent without the owner.** Agents draft; the owner reviews and sends.
+- **Every real person who writes about a role gets a reply, even a short decline.** Poor fit
+  is never a reason for silence, and no agent, the conductor included, may skip one. The
+  allowed no-reply reasons are in Agent-Mail\CLAUDE.md.
+- **Drafts always carry their files.** If attaching is broken, the reply waits (QUEUED);
+  it is never drafted without its file.
 - **The owner types every password and one-time code, and solves every CAPTCHA.** No agent
   looks codes up in the inbox or types them. Send NEED-CODE or CHROME-NEEDS-YOU, leave that
   tab where it is, move on, and wait for CODE-DONE. Ask the same day: jobs close.
@@ -65,13 +70,16 @@ file, and only when the owner asks.
 | CLAIM-JOB | job agents | `CLAIM-JOB: <company> \| <title> \| <URL or job ID> \| <contract or fulltime>` |
 | APPLIED | job agents | `APPLIED: <URL or job ID> \| <site> \| <resume file> \| <date> \| pay <posted pay or none> \| <remote/hybrid/onsite, city> \| <applicant count or ?> \| posted <age or ?>` |
 | SKIPPED | job agents | `SKIPPED: <URL or job ID> \| <reason>` |
-| CLAIM-EMAIL | mail-agent | `CLAIM-EMAIL: <thread ID> \| <subject> \| <sender> \| <plan>` |
-| DRAFTED | mail-agent | `DRAFTED: <thread ID> \| <draft ID> \| <one-line summary>` |
+| CLAIM-EMAIL | mail-agent | `CLAIM-EMAIL: <thread ID> \| <subject> \| <sender> \| <mailbox> \| <plan, with the exact resume file if one is attached>` |
+| DRAFTED | mail-agent | `DRAFTED: <thread ID> \| <draft ID> \| <files seen on the draft, or none> \| <one-line summary>` |
 | SENT | mail-agent | `SENT: <thread ID> \| <draft ID> \| <time seen in Sent>` |
 | NEEDS-WORK | mail-agent | `NEEDS-WORK: <conversation> \| <company> \| <role> \| <what is needed>` |
 | RESULT | anyone | `RESULT R-<n>: <what was done> \| <files or draft IDs>` |
 | OUTCOME | mail-agent | `OUTCOME: <company> \| <role> \| REJECTED, SCREEN, INTERVIEW, OFFER or RTR \| <thread ID>` (one line each, batched) |
 | STATUS | anyone | `STATUS: <one line on this run>` |
+| NO-REPLY | mail-agent, inside STATUS | `NO-REPLY <thread ID> \| <allowed reason> \| <sender>` |
+| STATUS: QUEUED | mail-agent | `STATUS: QUEUED <thread ID> \| <recipient> \| <what is broken>` (reply waiting for a working attach tool) |
+| STATUS: UNANSWERED | mail-agent, daily | `STATUS: UNANSWERED <n>` then thread ID, sender, subject, date for each |
 
 ### Conductor -> worker
 

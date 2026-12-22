@@ -16,4 +16,7 @@ You'll see them in the sessions; this is what they mean. Full list: `Conductor\T
 | `ANSWER R-12: "..."` | The conductor passing on your exact words |
 | `TASK R-12` / `RESULT R-12` | Work handed out / work done |
 | `STATUS` | A heartbeat: what the agent did this run |
+| `NO-REPLY` | "This email needs no reply, and here's the allowed reason." |
+| `STATUS: QUEUED` | "This reply needs a file, but attaching is broken. It waits." |
+| `STATUS: UNANSWERED` | The daily check for real people still waiting on a reply |
 | `RESTART-LOOP` | "Check your schedule is running." |

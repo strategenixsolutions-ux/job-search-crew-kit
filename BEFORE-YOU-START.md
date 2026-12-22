@@ -24,7 +24,8 @@ answers on it. Anything you don't know yet, the setup session lets you skip and 
 - [ ] Job titles you want (2 to 5)
 - [ ] Contract, full-time, or both
 - [ ] Where: remote, hybrid (how far from home?), onsite, open to relocating?
-- [ ] Contract: your lowest hourly rate, and the rate to quote when asked. C2C, W2, 1099?
+- [ ] Contract: your lowest hourly rate, and the range to quote when asked (e.g. $70 to
+      $90/hr). C2C, W2, 1099?
 - [ ] Full-time: your lowest base salary
 - [ ] Jobs to skip (e.g. needs a clearance, hands-on coding, 5 days onsite)
 - [ ] Work authorization (e.g. "U.S. citizen, no sponsorship needed")
@@ -33,7 +34,8 @@ answers on it. Anything you don't know yet, the setup session lets you skip and 
 
 ## About your career
 - [ ] Results with numbers (budgets, team sizes, savings, dates delivered)
-- [ ] Any employer or client you must not name, and how to describe it instead
+- [ ] Any employer or client you must not name, how to describe it instead, and any detail
+      about it that must never appear on a resume (departments, size, state, vendors)
 - [ ] Skills or certifications people often assume you have but you don't
 
 ## Your starting numbers (rough is fine)
