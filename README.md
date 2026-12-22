@@ -40,6 +40,6 @@ Email works the same way: `CLAIM-EMAIL`, GO, draft, you send, mail-agent sees it
 | `Conductor\` | The conductor, the team rules, the three ledgers and your weekly scorecard |
 | `Agent-Mail\` | mail-agent, its drafts and attachments |
 | `Agent-Contract-Jobs\`, `Agent-FullTime-Jobs\` | The job agents, their resumes and application records |
-| `docs\` | Daily routine, message cheat sheet, FAQ |
+| `docs\` | Daily routine, message cheat sheet, FAQ, and `My-AI-job-search-crew.pptx`, a 5-slide show-and-tell deck of a live crew |
 
 Everything is plain Markdown, so you can open any file and see exactly what happened.
